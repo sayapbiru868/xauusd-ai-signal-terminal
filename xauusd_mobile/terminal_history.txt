@@ -1,0 +1,12 @@
+    1  9
+    2  unzip -q xauusd-ai-signal-terminal-mobile.zip -d /tmp/xauusd-mobile && cp -r /tmp/xauusd-mobile/xauusd-ai-signal-terminal/app ./ && cp /tmp/xauusd-mobile/xauusd-ai-signal-terminal/requirements.txt /tmp/xauusd-mobile/xauusd-ai-signal-terminal/README.md /tmp/xauusd-mobile/xauusd-ai-signal-terminal/manifest.webmanifest /tmp/xauusd-mobile/xauusd-ai-signal-terminal/sw.js /tmp/xauusd-mobile/xauusd-ai-signal-terminal/.gitignore ./
+    3  sed -i 's/get_trend(c60)\["trend"\]/get_trend(c60)["direction"]/; s/get_trend(c240)\["trend"\]/get_trend(c240)["direction"]/; s/get_trend(cday)\["trend"\]/get_trend(cday)["direction"]/' analysis_engine.py
+    4  pwd
+    5  cd xauusd_mobile
+    6  python -c "from analysis_engine import get_candles,get_trend; print(get_trend(get_candles('1h')).get('trend'))"
+    7  python -c "from analysis_engine import get_trend,get_candles; print(get_trend(get_candles('1h')))"
+    8  python -c "from analysis_engine import get_trend,get_candles; print(get_trend(get_candles('4h'))['trend'])"
+    9  python -c "from analysis_engine import get_candles; print(len(get_candles('4h')))"
+   10  python -c "from analysis_engine import get_trend,get_candles; print(get_trend(get_candles('4h')).get('trend'))"
+   11  python -c "from analysis_engine import get_trend,get_candles; get_trend(get_candles('4h'))" 2>&1 | tail -1
+   12  history > terminal_history.txt
